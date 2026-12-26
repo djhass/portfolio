@@ -2,7 +2,7 @@
 title: Smart Audio Mixer
 description: A smart audio mixer circuit for future Home Assistant control
 pubDate: 2025-9-13
-heroImage: ../../assets/smart_mixer/audiomixer.JPG
+heroImage: ../../assets/audiomixer.JPG
 updatedDate: 2026-12-23
 ---
 
