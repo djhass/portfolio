@@ -2,7 +2,7 @@
 title: Smart Audio Mixer
 description: A smart audio mixer circuit for future Home Assistant control
 pubDate: 2025-9-13
-heroImage: ../../assets/smart_mixer/IMG_6072.JPG
+heroImage: ../../assets/smart_mixer/audiomixer.JPG
 updatedDate: 2026-12-23
 ---
 
@@ -13,7 +13,7 @@ Materials:
 - 2x 10kOhm potentiometers
 - Oscilloscope and function generator: ADALM2000 + software
 
-<img src="../../assets/smart_mixer/breadboard_audiomixer.JPG" width="400">
+<img src="/smart_mixer/breadboard_audiomixer.JPG" width="400">
 
 The next step for me was to design a printed circuit board (PCB) that contains a microcontroller for the logic. After designing the digital schematic, the ESP32 microcontroller was chosen for its ability to handle these tasks:
 
@@ -25,14 +25,14 @@ The next step for me was to design a printed circuit board (PCB) that contains a
 
 I ordered a PCB from PCBWay designed using Fusion. It features the op amp mixer using a TLV9062IDR IC, volume control using the PT2258 IC, an ESP32-C3-WROOM, and USB protection components which ended up being crucial. When first plugging in the board I found that a TVS diode used for protecting against static shocks from handling was placed backwards and shorted Vcc directly to Gnd. Luckily I also placed a resettable fuse that automatically tripped, saving my board and my laptop's USB port. After soldering the diode in the correct direction, and temporarily shorting two pins on the rotary encoder pins for flashing it, it was recognized by my computer.
 
-<img src="../../assets/smart_mixer/Screenshot 2026-11-07 121636.png" width="400">
-<img src="../../assets/smart_mixer/Screenshot 2026-12-23 163655.png" width="400">
-<img src="../../assets/smart_mixer/IMG_E6068.JPG" width="400">
+<img src="/smart_mixer/Screenshot 2026-11-07 121636.png" width="400">
+<img src="/smart_mixer/Screenshot 2026-12-23 163655.png" width="400">
+<img src="/smart_mixer/IMG_E6068.JPG" width="400">
 
 I then wrote firmware for testing to the board to see if the outputs were mixing properly. I used the same USB oscilloscope from the original breadboard circuit and found that it does successfully mix the audio with proper logarithmic volume control. These two screenshots show two input signals and the resulting output signal at full volume
 
-<img src="../../assets/smart_mixer/IMG_6102 (1).JPG" width="400">
-<img src="../../assets/smart_mixer/IMG_6103 (1).JPG" width="400">
+<img src="/smart_mixer/IMG_6102 (1).JPG" width="400">
+<img src="/smart_mixer/IMG_6103 (1).JPG" width="400">
 
 Here are my next steps:
 
